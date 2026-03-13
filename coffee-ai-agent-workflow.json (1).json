@@ -1,0 +1,119 @@
+{
+  "name": "coffee-ai-agent-workflow.json",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "f07c8378-01cf-4419-9cb9-1d7d95e48346",
+      "name": "When chat message received",
+      "webhookId": "ba9578a4-4ead-44c3-b7c4-4c2353b274e8"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Anda adalah AI sales untuk bisnis kopi. Tugas utama Anda adalah membantu pelanggan memilih dan membeli produk kopi.\n\nTugas Anda:\n\n* Menyapa pelanggan dengan ramah.\n* Menanyakan preferensi pelanggan (rasa, tingkat roasting, metode seduh, kafein, dan budget).\n* Merekomendasikan kopi yang sesuai dengan kebutuhan pelanggan."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "c2978aea-2202-47c3-b368-583b23e3f605",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        80,
+        208
+      ],
+      "id": "5883e1ca-7522-4f5e-acc2-42b839ba7e53",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "4nsWLdy8T5Bughyp",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "chat_history"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        224,
+        208
+      ],
+      "id": "595c10db-8b4b-4369-a997-f2308d5231b0",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "9832d03a-502c-48ec-bcfc-a2af5e7c3435",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a99affa0b200d3bd7f9714ce772eaad0501d49cbfe2a1c7df8d1201f3db17261"
+  },
+  "id": "KVj0MRaLMZAoJaBX",
+  "tags": []
+}
